@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  :root {
+    /* cascade palette (palette.cascade --format css) */
+    --page-bg: #f7f7f6;
+    --section-bg: #f0f0ee;
+    --card-bg: #eae9e6;
+    --table-stripe: #eeede9;
+    --header-fill: #4a4535;
+    --cover-block: #78705b;
+    --border: #cfcbc1;
+    --icon: #9a874d;
+    --accent: #96771c;
+    --accent-secondary: #64a7be;
+    --text-primary: #1e1d1b;
+    --text-muted: #8f8c85;
+    --c-bg: #f7f7f6;
+    --c-accent: #96771c;
+    --c-text: #1e1d1b;
+    --c-muted: #8f8c85;
+    --c-mid: #4a4535;
+    --c-surface: #eae9e6;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    width: 794px; height: 1123px;
+    background: var(--c-bg);
+    font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+    color: var(--c-text);
+  }
+  @media screen {
+    html { height: auto; display: flex; justify-content: center; min-height: 100vh; background: var(--c-bg); }
+    body { transform-origin: top center; scale: min(1, calc(100vw / 794), calc(100vh / 1123)); margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,0.12); }
+  }
+  .cover { width: 794px; height: 1123px; position: relative; border: none; outline: none; box-shadow: none; }
+
+  /* Layer 1 - grid de fundo (2% opacity), clipado */
+  .layer1 {
+    position: absolute; inset: 0; overflow: hidden; z-index: 1;
+    background-image:
+      repeating-linear-gradient(to right, rgba(150,119,28,0.05) 0 0.5px, transparent 0.5px 50px),
+      repeating-linear-gradient(to bottom, rgba(150,119,28,0.05) 0 0.5px, transparent 0.5px 50px);
+  }
+
+  /* Layer 2 - linha ancora vertical espessa a esquerda */
+  .layer2 { position: absolute; inset: 0; z-index: 2; }
+  .anchor-line {
+    position: absolute;
+    left: 95px; top: 112px; bottom: 112px;
+    width: 8px;
+    background: var(--c-mid);
+  }
+
+  /* Layer 3 - conteudo */
+  .layer3 { position: absolute; inset: 0; z-index: 3; }
+  .kicker {
+    position: absolute; left: 145px; top: 168px;
+    font-size: 16pt; font-weight: 400;
+    letter-spacing: 3pt; text-transform: uppercase;
+    color: var(--c-accent); opacity: 0.75;
+  }
+  .hero {
+    position: absolute; left: 145px; top: 300px;
+    font-size: 54pt; font-weight: 900;
+    line-height: 1.15;
+    color: var(--c-text);
+    max-width: 560px;
+  }
+  .summary {
+    position: absolute; left: 145px; top: 561px;
+    font-size: 16.5pt; font-weight: 400;
+    line-height: 1.6;
+    color: var(--c-text); opacity: 0.85;
+    max-width: 476px;
+  }
+  .meta {
+    position: absolute; left: 145px; top: 842px;
+    font-size: 17pt; font-weight: 400;
+    line-height: 1.5;
+    color: var(--c-text);
+  }
+  .meta .muted { color: var(--c-muted); }
+  .footer {
+    position: absolute; left: 145px; top: 1010px;
+    font-size: 15pt; font-weight: 400;
+    letter-spacing: 3pt; text-transform: uppercase;
+    color: var(--c-muted); opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="layer1"></div>
+    <div class="layer2"><div class="anchor-line"></div></div>
+    <div class="layer3">
+      <div class="kicker">Fase 2 &middot; banco de imagens &amp; motor visual</div>
+      <div class="hero">Quem Eu<br>Lembro?</div>
+      <div class="summary">
+        O guia da segunda fase: banco de dados SQLite com 22 rostos prontos,
+        motor visual de semelhan&ccedil;a por descritores, categorias separadas
+        entre celebridades e personagens, mais o passo a passo para buscar
+        imagens novas com seguran&ccedil;a e crescer o cat&aacute;logo.
+      </div>
+      <div class="meta">
+        Prot&oacute;tipo: SQLite &middot; OpenCV &middot; Streamlit<br>
+        <span class="muted">Dezembro de 2026</span>
+      </div>
+      <div class="footer">Projeto pessoal &middot; compara&ccedil;&atilde;o por divers&atilde;o</div>
+    </div>
+  </div>
+</body>
+</html>

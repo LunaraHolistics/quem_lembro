@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+entrada/
+*.bak
+catalogo/_lixeira/
+catalogo/_processados/
+mesa.html
+.streamlit/secrets.toml
